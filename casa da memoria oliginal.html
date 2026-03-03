@@ -1,0 +1,1369 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casa da Memória - Laranjeiras do Sul</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* ============================= */
+        /* VARIÁVEIS GLOBAIS */
+        /* ============================= */
+        :root {
+            --deep-brown: #2d1810;
+            --brown-mid: #3d2416;
+            --brown-light: #4d3220;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --accent-gold: #d4a574;
+            --accent-cream: #f5f1e8;
+            --accent-orange: #c9915f;
+            --transition-smooth: all 0.45s cubic-bezier(0.16, 0.8, 0.25, 1);
+            --transition-fast: all 0.25s ease;
+        }
+
+        /* ============================= */
+        /* RESET & BASE */
+        /* ============================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at 80% 10%, #3d2416 0%, #2d1810 55%, #1a0f08 100%);
+            background-attachment: fixed;
+        }
+
+        /* Partículas de fundo animadas */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            top: -250px;
+            right: -250px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.07), transparent 70%);
+            filter: blur(80px);
+            animation: floatGlow 14s infinite ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            background: radial-gradient(circle, rgba(201, 145, 95, 0.05), transparent 70%);
+            filter: blur(60px);
+            animation: floatGlow2 18s infinite ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(50px) rotate(5deg); }
+        }
+        @keyframes floatGlow2 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(-5deg); }
+        }
+
+        /* ============================= */
+        /* NAVBAR */
+        /* ============================= */
+        .navbar {
+            
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            background: linear-gradient(120deg, rgba(45, 24, 16, 0.88), rgba(45, 24, 16, 0.92), rgba(45, 24, 16, 0.88));
+            background-size: 200% 200%;
+            animation: navbarGradient 12s ease infinite;
+            backdrop-filter: blur(28px) saturate(180%);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.18);
+            transition: var(--transition-smooth);
+        }
+
+        @keyframes navbarGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .navbar.scrolled {
+            padding: 0.55rem 0;
+            background: rgba(20, 10, 5, 0.97) !important;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+            animation: none;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: -0.5px;
+            color: var(--accent-gold) !important;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand .brand-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--deep-brown);
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand:hover .brand-icon {
+            transform: rotate(10deg) scale(1.1);
+            box-shadow: 0 6px 25px rgba(212, 165, 116, 0.5);
+        }
+
+        .navbar-brand:hover {
+            text-shadow: 0 0 25px rgba(212, 165, 116, 0.6);
+        }
+
+        .navbar-nav { gap: 5px; }
+
+        .navbar-nav .nav-link {
+            position: relative;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.72) !important;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--accent-gold) !important;
+            background: rgba(212, 165, 116, 0.08);
+            text-shadow: 0 0 12px rgba(212, 165, 116, 0.5);
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            transition: 0.35s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after { width: 70%; }
+
+        .navbar-nav .nav-link.active {
+            color: var(--accent-gold) !important;
+            background: rgba(212, 165, 116, 0.1);
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            padding: 6px 10px;
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28212, 165, 116, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ============================= */
+        /* ANIMATIONS */
+        /* ============================= */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================= */
+        /* STATS BAR */
+        /* ============================= */
+        .stats-bar {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.08), rgba(201, 145, 95, 0.04));
+            border-top: 1px solid rgba(212, 165, 116, 0.15);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.15);
+            padding: 50px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            padding: 20px;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.65);
+            font-weight: 500;
+        }
+
+        /* ============================= */
+        /* PAGE SECTION */
+        /* ============================= */
+        .page-section {
+            position: relative;
+            z-index: 2;
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* ============================= */
+        /* ABOUT SECTION */
+        /* ============================= */
+        .about-section {
+            background: linear-gradient(135deg, rgba(61, 36, 22, 0.3) 0%, rgba(45, 24, 16, 0.2) 100%);
+        }
+
+        .about-text {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 165, 116, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .highlight-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+     
+
+        /* ============================= */
+        /* COLLECTION SECTION */
+        /* ============================= */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .collection-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 165, 116, 0.4);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(212, 165, 116, 0.15);
+        }
+
+        .collection-card-img {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.2), rgba(201, 145, 95, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent-gold);
+        }
+
+        .collection-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: brightness(0.85);
+        }
+
+        .collection-card:hover .collection-card-img img {
+            transform: scale(1.08);
+        }
+
+        .collection-card-body {
+            padding: 22px;
+        }
+
+        .collection-card-body h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .collection-card-body p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .btn-learn-more {
+            background: transparent;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            color: var(--accent-gold);
+            border-radius: 10px;
+            padding: 9px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition-fast);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .btn-learn-more:hover {
+            background: rgba(212, 165, 116, 0.12);
+            border-color: var(--accent-gold);
+            transform: translateX(4px);
+        }
+
+        /* ============================= */
+        /* FEATURES SECTION */
+        /* ============================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            position: relative;
+            padding: 36px 30px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.5), transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .feature-card:hover::before { opacity: 1; }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(212, 165, 116, 0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .feature-icon-wrap {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.15), rgba(201, 145, 95, 0.1));
+            border: 1px solid rgba(212, 165, 116, 0.25);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover .feature-icon-wrap {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.25), rgba(201, 145, 95, 0.18));
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.25);
+        }
+
+        .feature-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .feature-card p {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* ============================= */
+        /* BOOKING SECTION */
+        /* ============================= */
+        .booking-section {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.04), rgba(201, 145, 95, 0.02));
+            border-top: 1px solid rgba(212, 165, 116, 0.1);
+        }
+
+        .booking-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 50px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+
+        .booking-card::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: 30px;
+            right: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        .form-group-custom { margin-bottom: 22px; }
+
+        .form-label-custom {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control-custom,
+        .form-select-custom {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            color: #fff;
+            padding: 13px 18px;
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+            width: 100%;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .form-control-custom:focus,
+        .form-select-custom:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(212, 165, 116, 0.08);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.15);
+        }
+
+        .form-control-custom::placeholder { color: rgba(255,255,255,0.3); }
+
+        .form-select-custom option {
+            background: #2d1810;
+            color: #fff;
+        }
+
+        textarea.form-control-custom { resize: vertical; min-height: 110px; }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #84d253, #37a50bea, #83e474);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 32px;
+            font-weight: 700;
+            font-size: 0.97rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 25px rgba(128, 246, 92, 0.35);
+            color: #fff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Poppins", sans-serif;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-submit:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(92, 246, 110, 0.6);
+        }
+
+        /* ============================= */
+        /* CONTACT SECTION */
+        /* ============================= */
+        .contact-section {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+        }
+
+        .contact-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 44px;
+            height: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 165, 116, 0.3);
+        }
+
+        .contact-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .contact-card > p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 30px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(212, 165, 116, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-text h6 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 4px;
+        }
+
+        .contact-info-text p {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.8);
+            margin: 0;
+        }
+
+        .contact-info-text a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .contact-info-text a:hover { text-decoration: underline; }
+
+        /* ============================= */
+        /* FOOTER */
+        /* ============================= */
+        footer {
+            background: linear-gradient(180deg, rgba(45, 24, 16, 0.5) 0%, rgba(20, 10, 5, 0.9) 100%);
+            border-top: 1px solid rgba(212, 165, 116, 0.15);
+            padding: 60px 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h5 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-links a:hover { color: var(--accent-gold); transform: translateX(4px); }
+
+        .footer-links a i { font-size: 0.7rem; opacity: 0.5; }
+
+        .footer-divider {
+            border-color: rgba(255,255,255,0.07);
+            margin: 36px 0 24px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.35);
+            margin: 0;
+        }
+
+        .footer-bottom a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ============================= */
+        /* SCROLL TO TOP */
+        /* ============================= */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+            color: var(--deep-brown);
+            border: none;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.35);
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 35px rgba(212, 165, 116, 0.55);
+        }
+
+        /* ============================= */
+        /* ANIMATIONS */
+        /* ============================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ============================= */
+        /* RESPONSIVE */
+        /* ============================= */
+        @media (max-width: 992px) {
+            .carousel-item img { height: 70vh; }
+            .booking-card { padding: 36px; }
+            .contact-card { padding: 32px; }
+            .timeline::before { left: 20px; }
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding-left: 60px;
+                padding-right: 0;
+                text-align: left;
+            }
+            .timeline-dot { left: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+            .stat-item:last-child { border-bottom: none; }
+            .page-section { padding: 60px 0; }
+            .booking-card { padding: 28px; }
+            .contact-card { padding: 28px; }
+        }
+
+        @media (max-width: 576px) {
+            .section-title { font-size: 1.8rem; }
+            .booking-card { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg flex-column" id="mainNav">
+    <div class="container flex-column text-center">
+
+        <!-- LOGO -->
+        <a class="navbar-brand mb-3" href="#sobre">
+            <img src="logo6-removebg-preview (1).png"
+                 alt="Logo da Casa da Memória"
+                 style="max-height: 180px;">
+        </a>
+
+        <!-- BOTÃO MOBILE -->
+        <button class="navbar-toggler mb-3" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU -->
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#sobre">
+                        <i class="fas fa-info-circle"></i> Início
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#acervo">
+                        <i class="fas fa-images"></i> Acervo
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#exposicoes">
+                        <i class="fas fa-calendar-star"></i> Exposições
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#agendamento">
+                        <i class="fas fa-ticket-alt"></i> Agendamento
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contato">
+                        <i class="fas fa-envelope"></i> Contato
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+    <!-- ABOUT SECTION -->
+    <section class="page-section about-section" id="sobre">
+        <div class="container">
+            <h2 class="section-title reveal">Sobre a Casa da Memória</h2>
+            <p class="section-subtitle reveal reveal-delay-1">Preservando a história e a identidade cultural de Laranjeiras do Sul</p>
+
+            <p class="about-text reveal reveal-delay-2">
+                A Casa da Memória de Laranjeiras do Sul é um espaço dedicado à preservação e valorização da história cultural do município. Com um acervo impressionante que inclui documentos históricos, fotografias antigas, objetos e relíquias, a instituição funciona como um guardião das memórias que formam a identidade local. Nosso compromisso é manter viva a história de Laranjeiras do Sul, permitindo que gerações presentes e futuras conheçam e entendam as raízes profundas de nossa comunidade.
+            </p>
+
+            <p class="about-text reveal reveal-delay-3">
+                Através de exposições permanentes e temporárias, oficinas educativas e eventos culturais, a Casa da Memória promove o acesso democrático ao conhecimento histórico. Acreditamos que a memória é um bem coletivo e que preservá-la é fundamental para fortalecer a identidade cultural e o sentimento de pertencimento de nossa população.
+            </p>
+
+            <div class="about-highlights">
+                <div class="highlight-card reveal reveal-delay-1">
+                    <div class="highlight-icon"><i class="fas fa-book-open"></i></div>
+                    <h4>Acervo Diverso</h4>
+                    <p>Mais de 2.000 documentos e 500 fotografias que contam a história da região</p>
+                </div>
+                <div class="highlight-card reveal reveal-delay-2">
+                    <div class="highlight-icon"><i class="fas fa-users"></i></div>
+                    <h4>Educação Cultural</h4>
+                    <p>Programas educativos e oficinas para escolas e grupos comunitários</p>
+                </div>
+                <div class="highlight-card reveal reveal-delay-3">
+                    <div class="highlight-icon"><i class="fas fa-landmark"></i></div>
+                    <h4>Patrimônio Preservado</h4>
+                    <p>Mais de 30 anos dedicados à preservação do patrimônio local</p>
+                </div>
+                <div class="highlight-card reveal reveal-delay-4">
+                    <div class="highlight-icon"><i class="fas fa-handshake"></i></div>
+                    <h4>Acesso Gratuito</h4>
+                    <p>Entrada 100% gratuita para todos os visitantes e pesquisadores</p>
+                </div>
+            </div>
+
+
+    <!-- COLLECTION SECTION -->
+    <section class="page-section" id="acervo">
+        <div class="container">
+            <h2 class="section-title reveal">Nosso Acervo</h2>
+            <p class="section-subtitle reveal reveal-delay-1">Explore a riqueza histórica e cultural de Laranjeiras do Sul</p>
+
+            <div class="collection-grid">
+                <div class="collection-card reveal reveal-delay-1">
+                    <div class="collection-card-img">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoXRb1HsGcoTJZzdnE3OknnN8DyGNCJo4Ho-NXjGQWDIXExqaGA5fnIm6qU1YptvkYeNM4jIqGcaDQyehZIBAVBsB1UOJjrkJXjfyXHYesMlF0v6XGBR0EGnssOXIeJtYaB5kPcZJw4TSTY=s680-w680-h510-rw" alt="Fotografias Antigas" />
+                    </div>
+                    <div class="collection-card-body">
+                        <h4>Fotografias Antigas</h4>
+                        <p>Mais de 500 fotografias que documentam a evolução de Laranjeiras do Sul ao longo das décadas</p>
+                        <button class="btn-learn-more"><i class="fas fa-arrow-right"></i> Saiba Mais</button>
+                    </div>
+                </div>
+
+                <div class="collection-card reveal reveal-delay-2">
+                    <div class="collection-card-img">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqadeaxktqmMPrlBOvc0kOlhXKwmH8Y28E-nT5Uu-fdBERuSuoEzujnuZUOEVfo98QLxA6TCuP0fbawNxDMHGpHAPqa_Bb3jhRk5bf_nY3AVj4ZrVqXs7Mani3xVC_I2FockuI3nmhDZaz7=s680-w680-h510-rw" alt="Documentos Históricos" />
+                    </div>
+                    <div class="collection-card-body">
+                        <h4>Documentos Históricos</h4>
+                        <p>Acervo de mais de 2.000 documentos incluindo registros administrativos e jornais antigos</p>
+                        <button class="btn-learn-more"><i class="fas fa-arrow-right"></i> Saiba Mais</button>
+                    </div>
+                </div>
+
+                <div class="collection-card reveal reveal-delay-3">
+                    <div class="collection-card-img">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweoM9d4eMq3jYFdFLOFWSkECf_ecICicpwFc6lpuYpxfyg7FvofiG_wfIO8kth1K9jwv9petOS49iqty8ScjtxZSdGAi-GZYJUo9W4h6MSmaydq7ypEEnFhLXYkZUEUnzHnYjTdAP8jUMR8W=s680-w680-h510-rw" alt="Objetos e Relíquias" />
+                    </div>
+                    <div class="collection-card-body">
+                        <h4>Objetos e Relíquias</h4>
+                        <p>Coleção de objetos antigos e utensílios que representam a vida cotidiana de gerações passadas</p>
+                        <button class="btn-learn-more"><i class="fas fa-arrow-right"></i> Saiba Mais</button>
+                    </div>
+                </div>
+
+                <div class="collection-card reveal reveal-delay-4">
+                    <div class="collection-card-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-qec81uir61Lwa9KJ1rTJtum50rFu8hCgrw&s" alt="Mapas e Registros" />
+                    </div>
+                    <div class="collection-card-body">
+                        <h4>Mapas e Registros</h4>
+                        <p>Mapas históricos e registros geográficos que mostam a evolução urbana da cidade</p>
+                        <button class="btn-learn-more"><i class="fas fa-arrow-right"></i> Saiba Mais</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXHIBITIONS SECTION -->
+    <section class="page-section" id="exposicoes">
+        <div class="container">
+            <h2 class="section-title reveal">Exposições e Eventos</h2>
+            <p class="section-subtitle reveal reveal-delay-1">Conheça nossas atividades culturais e educativas</p>
+
+            <div class="features-grid">
+                <div class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h4>Exposição Permanente</h4>
+                    <p>Apresentação contínua do acervo principal com painéis informativos e objetos históricos que narram a história de Laranjeiras do Sul</p>
+                </div>
+
+                <div class="feature-card reveal reveal-delay-2">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4>Exposição Temporária</h4>
+                    <p>Exibições temáticas que mudam periodicamente, trazendo novos ângulos sobre aspectos específicos da história local</p>
+                </div>
+
+                <div class="feature-card reveal reveal-delay-3">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Eventos Culturais</h4>
+                    <p>Palestras, seminários, lançamentos de livros e encontros que promovem o diálogo sobre história e memória</p>
+                </div>
+
+                <div class="feature-card reveal reveal-delay-4">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Oficinas Educativas</h4>
+                    <p>Programas educativos para escolas e grupos, com atividades interativas que aproximam estudantes da história</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="page-section booking-section" id="agendamento">
+        <div class="container">
+            <h2 class="section-title reveal">Agende sua Visita</h2>
+            <p class="section-subtitle reveal reveal-delay-1">Preencha o formulário abaixo para agendar sua visita à Casa da Memória</p>
+
+            <div class="booking-card reveal reveal-delay-2">
+                <form id="bookingForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">Nome Completo</label>
+                                <input type="text" class="form-control-custom" name="name" placeholder="Seu nome" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">Email</label>
+                                <input type="email" class="form-control-custom" name="email" placeholder="seu@email.com" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">Telefone</label>
+                                <input type="tel" class="form-control-custom" name="phone" placeholder="(46) 9 9999-9999" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">Data da Visita</label>
+                                <input type="date" class="form-control-custom" name="date" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">Tipo de Visita</label>
+                                <select class="form-select-custom" name="type" required>
+                                    <option value="">Selecione uma opção</option>
+                                    <option value="individual">Individual</option>
+                                    <option value="grupo">Grupo</option>
+                                    <option value="escola">Escola</option>
+                                    <option value="empresa">Empresa</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom">Quantidade de Pessoas</label>
+                                <input type="number" class="form-control-custom" name="quantity" min="1" placeholder="1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label class="form-label-custom">Observações (Opcional)</label>
+                        <textarea class="form-control-custom" name="observations" placeholder="Deixe suas observações ou dúvidas..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-check-circle"></i> Confirmar Agendamento
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="page-section contact-section" id="contato">
+        <div class="container">
+            <h2 class="section-title reveal">Entre em Contato</h2>
+            <p class="section-subtitle reveal reveal-delay-1">Tire suas dúvidas e saiba mais sobre a Casa da Memória</p>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card reveal reveal-delay-1">
+                        <h4><i class="fas fa-phone"></i> Telefone</h4>
+                        <p>Entre em contato conosco</p>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <h6>Telefone</h6>
+                                <p><a href="tel:+5546999999999">(46) 9 9999-9999</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card reveal reveal-delay-2">
+                        <h4><i class="fas fa-envelope"></i> Email</h4>
+                        <p>Envie-nos uma mensagem</p>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <h6>Email</h6>
+                                <p><a href="mailto:contato@casadamemoria.com.br">contato@casadamemoria.com.br</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card reveal reveal-delay-3">
+                        <h4><i class="fas fa-map-marker-alt"></i> Endereço</h4>
+                        <p>Visite-nos pessoalmente</p>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <h6>Localização</h6>
+                                <p>Rua Honório Babinski<br>Laranjeiras do Sul - PR</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card reveal reveal-delay-4">
+                        <h4><i class="fas fa-clock"></i> Horário</h4>
+                        <p>Conheça nosso funcionamento</p>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <h6>Seg-Sex</h6>
+                                <p>10:00 - 11:30 e 13:00 - 17:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5><i class="fas fa-book-open"></i> Casa da Memória</h5>
+                    <p>Preservando a história e cultura de Laranjeiras do Sul para as gerações presentes e futuras.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h5>Links Rápidos</h5>
+                    <div class="footer-links">
+                        <a href="#home"><i class="fas fa-chevron-right"></i> Início</a>
+                        <a href="#sobre"><i class="fas fa-chevron-right"></i> Sobre</a>
+                        <a href="#acervo"><i class="fas fa-chevron-right"></i> Acervo</a>
+                        <a href="#exposicoes"><i class="fas fa-chevron-right"></i> Exposições</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h5>Informações</h5>
+                    <div class="footer-links">
+                        <a href="#agendamento"><i class="fas fa-chevron-right"></i> Agendamento</a>
+                        <a href="#contato"><i class="fas fa-chevron-right"></i> Contato</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Política de Privacidade</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Termos de Uso</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h5>Horário de Funcionamento</h5> 
+                    <p><strong>Segunda a Sexta:</strong><br>10:00 - 11:30 e 13:00 - 17:00</p>
+                    <p style="margin-top: 12px;"><strong>1º e 3º Domingo:</strong><br>14:00 - 17:00</p>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p>&copy; Prefeitura de Laranjeiras do Sul, Paraná</p>
+                <p>Desenvolvido pelo Departamento de Tecnologia <i class="fas fa-heart" style="color: var(--accent-gold);"></i> para preservar a memória local</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ============================================
+        // NAVBAR SCROLL EFFECT
+        // ============================================
+        const navbar = document.getElementById('mainNav');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================
+        // SCROLL REVEAL ANIMATION
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ============================================
+        // STAT COUNTER ANIMATION
+        // ============================================
+        function animateCounter(element, target, duration = 2000) {
+            let current = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const statValues = entry.target.querySelectorAll('.stat-value');
+                    statValues.forEach(el => {
+                        const target = parseInt(el.dataset.count);
+                        animateCounter(el, target);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) statsObserver.observe(statsBar);
+
+        // ============================================
+        // SCROLL TO TOP BUTTON
+        // ============================================
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ============================================
+        // BOOKING FORM
+        // ============================================
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: this.name.value,
+                email: this.email.value,
+                phone: this.phone.value,
+                date: this.date.value,
+                type: this.type.value,
+                quantity: this.quantity.value,
+                observations: this.observations.value
+            };
+
+            console.log('Agendamento realizado:', formData);
+            alert('Agendamento realizado com sucesso! Você receberá uma confirmação por email.');
+            this.reset();
+        });
+
+        // ============================================
+        // ACTIVE NAV LINK UPDATE
+        // ============================================
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // ============================================
+        // SMOOTH SCROLL
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
